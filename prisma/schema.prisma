@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  // url = env("DATABASE_URL") -> Remover
+}
+
+
+model Company {
+  id                  Int       @id @default(autoincrement())
+  userId              Int
+
+  // Identificação
+  cnpj                String    @unique @db.VarChar(18)
+  legalName           String    @db.VarChar(255)
+  tradeName           String?   @db.VarChar(255)
+  industry            String?   @db.VarChar(255)
+  stateRegistration   String?   @db.VarChar(15)
+  municipalRegistration String? @db.VarChar(15)
+  cpf                 String?   @db.VarChar(12)
+  rg                  String?   @db.VarChar(10)
+  observation         String?   @db.Text
+  logo                Bytes?
+  logo2               Bytes?
+  certificado         String?   @db.VarChar(50)
+  certificadoRazao    String?   @db.VarChar(100)
+  certificadoSenha    String?   @db.VarChar(15)
+  idToken             String?   @db.VarChar(10)
+  csc                 String?   @db.VarChar(40)
+  idTokenHomologacao  String?   @db.VarChar(10)
+  cscHomologacao      String?   @db.VarChar(40)
+  tokenRD             String?   @db.VarChar(30)
+  deal_ids            String?   @db.VarChar(30)
+  organization_id     String?   @db.VarChar(30)
+
+  // Endereço
+  address             String?   @db.VarChar(60)
+  addressNumber       String?   @db.VarChar(20)
+  addressComplement   String?   @db.VarChar(30)
+  neighborhood        String?   @db.VarChar(20)
+  city                String?   @db.VarChar(20)
+  state               String?   @db.VarChar(2)
+  zipCode             String?   @db.VarChar(9)
+  codMun              Int?
+
+  // Contato
+  phone               String?   @db.VarChar(14)
+  phone2              String?   @db.VarChar(14)
+  phone3              String?   @db.VarChar(14)
+  email               String?   @db.VarChar(50)
+  emailPop            String?   @db.VarChar(40)
+  emailProposta       DateTime?
+  website             String?   @db.VarChar(40)
+  contato             String?   @db.VarChar(60)
+  contador            String?   @db.VarChar(60)
+  position            String?   @db.VarChar(100)
+  procon              String?   @db.VarChar(60)
+
+  // Financeiro
+  codBan              Int?
+  codBanEcf           Int?
+  codFor              Int?
+  pis                 Float?
+  cofins              Float?
+  pisI                Float?
+  cofinsI             Float?
+  limite              Float?
+  valorMinimo         Float?
+  creditoSN           Float?
+  consumidorLimite    Float?
+  freteGratis         Float?
+  freteGratisWeb      Float?
+  descontoCliente     Float?
+  fidelidadeP         Float?
+  fidelidadeV         Float?
+
+  // NFe / NF / Série
+  nf                  Int?
+  nf2                 Int?
+  serieNF             String?   @db.VarChar(3)
+  serieNFCE           String?   @db.VarChar(3)
+  serie_ECF           String?   @db.VarChar(20)
+  programaNF          String?   @db.VarChar(20)
+  programaNF2         String?   @db.VarChar(20)
+  nfe                 String?   @db.VarChar(60)
+  pedidoNF            String?   @db.VarChar(1)
+  tipoEmissaoNFe      Int?
+  cstICMSInterPart    Float?
+  pfCPUFDest          Float?
+
+  // Estoque e Comercial
+  estoquePercent      Float?
+  estoqueMinimo       Int?
+  faixaSN             Float?
+  faixaSNServico      Float?
+  faixaSNSt           Float?
+  criticarCredito0    String?   @db.VarChar(1)
+  atualizarCustoTransf String?  @db.VarChar(1)
+  supValeCredito      String?   @db.VarChar(1) // pedidoNF            String?   @db.VarChar(1)
+    criticaEstoqueAprovacao String? @db.VarChar(1)
+  nCriticaEstoqueReserva String? @db.VarChar(1)
+
+  // Web / integração
+  servidorPop         String?   @db.VarChar(30)
+  servidorWeb         String?   @db.VarChar(35)
+  databaseWeb         String?   @db.VarChar(15)
+  usuarioWEB          String?   @db.VarChar(15)
+  senhaWEB            String?   @db.VarChar(105)
+  caminhoFotoWeb      String?   @db.VarChar(100)
+  pastaFotos          String?   @db.VarChar(255)
+  pastaDANFE          String?   @db.VarChar(100)
+
+  // Outras configurações
+  crt                 String?   @db.VarChar(70)
+  cnae                String?   @db.VarChar(100)
+  industria           String?   @db.VarChar(1)
+  metodoApropriacao   String?   @db.VarChar(100)
+  tipoContribuicao    String?   @db.VarChar(100)
+  naturezaPJ          String?   @db.VarChar(100)
+  incidenciaPisCofins String?   @db.VarChar(100)
+  icmsAutomatico      Float?
+  icmsVendaAutomatico String?   @db.VarChar(1)
+  bloqueiaProposta    String?   @db.VarChar(1)
+  obrigarAutorizacao  String?   @db.VarChar(1)
+  visualizarPromocao  String?   @db.VarChar(1)
+  somentePJ           String?   @db.VarChar(1)
+  incluirIPIBCIcms    String?   @db.VarChar(1)
+  nQRCode             String?   @db.VarChar(1)
+
+  // Datas e auditoria
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  // Relações
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contacts            CompanyContact[]
+
+  @@index([userId])
+  @@index([cnpj])
+  @@index([legalName])
+  @@map("companies")
+}
+
+// Usuário para autenticação
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique @db.VarChar(320)
+  name      String?   @db.VarChar(255)
+  password  String    @db.VarChar(255)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  companies Company[]
+  @@map("users")
+}
+
+
+// Contatos da empresa
+model CompanyContact {
+  id            Int      @id @default(autoincrement())
+  companyId     Int
+  name          String   @db.VarChar(255)
+  contactType   String   @db.VarChar(20) // gerente, vendedor, suporte, financeiro, outro
+  email         String?  @db.VarChar(320)
+  phone         String?  @db.VarChar(20)
+  position      String?  @db.VarChar(100)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@map("company_contacts")
+}

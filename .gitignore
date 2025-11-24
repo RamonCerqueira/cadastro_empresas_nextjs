@@ -1,0 +1,2 @@
+# Dependencies\nnode_modules\n.pnp\n.pnp.js\n\n# Testing\n/coverage\n\n# Next.js\n/.next/\n/out/\n\n# Production\n/build\n\n# Misc\n.DS_Store\n*.pem\n\n# Debug\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n\n# Local env files\n.env\n.env.local\n.env.*.local\n\n# Prisma\nprisma/dev.db\nprisma/dev.db-journal\n\n# IDE\n.vscode\n.idea\n*.swp\n*.swo\n*~\n\n# OS\nThumbs.db\n
+node_modules
