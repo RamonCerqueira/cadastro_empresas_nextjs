@@ -1,3 +1,4 @@
 {
+  "/empresas/page": "app/empresas/page.js",
   "/api/companies/route": "app/api/companies/route.js"
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { companySchema, companySearchSchema } from '@/lib/validations';
+import { empresaSchema, empresaSearchSchema } from '@/lib/validations';
 import { paginatedResponse, errorResponse, successResponse } from '@/lib/api-response';
 import { ZodError } from 'zod';
 
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     const atividade = searchParams.get('atividade');
     const ativo = searchParams.get('ativo');
 
-    const params = companySearchSchema.parse({
+    const params = empresaSearchSchema.parse({
       filtro,
       cnpj,
       cidade,
@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
       where,
       skip: (params.pagina - 1) * params.limite,
       take: params.limite,
-      orderBy: { CodEmp: 'desc' },
+      orderBy: { empresa: 'desc' },
     });
 
     return NextResponse.json(
@@ -87,10 +87,10 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const dados = companySchema.parse(body);
+    const dados = empresaSchema.parse(body);
 
-    const existente = await prisma.empresa.findUnique({
-      where: { CGC: dados.CGC },
+    const existente = await prisma.empresa.findFirst({
+      where: { cgc: dados.CGC },
     });
 
     if (existente) {

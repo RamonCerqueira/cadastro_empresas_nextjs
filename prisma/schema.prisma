@@ -1,12 +1,12 @@
 generator client {
   provider = "prisma-client-js"
-  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
   provider = "sqlserver"
   url      = env("DATABASE_URL")
 }
+
 
 model Empresa {
   codEmp                      Int       @id @default(autoincrement()) @map("CodEmp")
@@ -143,7 +143,7 @@ model Empresa {
   consumidorLimite            Float?    @map("ConsumidorLimite")
   terminoAprovacao            String?   @db.VarChar(5)   @map("TerminoAprovacao")
   diasGarantia                Int?      @map("DiasGarantia")
-  eMailProposta               DateTime?                 @map("EMailProposta")
+  eMailProposta               DateTime? @map("EMailProposta")
   clienteDoColaborador        String?   @db.VarChar(1)   @map("ClientedoColaborador")
   baixaAposTransmissao        String?   @db.VarChar(1)   @map("BaixaAposTransmissao")
   apuracaoComissao            Int?      @map("ApuracaoComissao")
@@ -253,4 +253,3 @@ model Empresa {
 
   @@map("Empresa")
 }
-

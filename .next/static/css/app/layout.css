@@ -484,12 +484,8 @@ video {
   display: table;
 }.grid {
   display: grid;
-}.h-4 {
-  height: 1rem;
 }.min-h-screen {
   min-height: 100vh;
-}.w-4 {
-  width: 1rem;
 }.max-w-2xl {
   max-width: 42rem;
 }.max-w-4xl {
@@ -573,10 +569,10 @@ video {
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }.to-blue-800 {
   --tw-gradient-to: #1e40af var(--tw-gradient-to-position);
-}.p-8 {
-  padding: 2rem;
 }.p-3 {
   padding: 0.75rem;
+}.p-8 {
+  padding: 2rem;
 }.px-4 {
   padding-left: 1rem;
   padding-right: 1rem;

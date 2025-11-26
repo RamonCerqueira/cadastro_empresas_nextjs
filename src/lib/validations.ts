@@ -32,6 +32,8 @@ export const empresaSchema = z.object({
   Cidade: z.string().max(100).optional().or(z.literal('')),
   Estado: z.string().length(2).optional().or(z.literal('')),
   CEP: z.string().max(10).optional().or(z.literal('')),
+  Numero: z.string().max(20).optional().or(z.literal('')),
+  Complemento: z.string().max(255).optional().or(z.literal('')),
 
   Tel: phoneSchema,
   Tel2: phoneSchema,

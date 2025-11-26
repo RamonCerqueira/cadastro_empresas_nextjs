@@ -1,4 +1,6 @@
-/** * src/lib/prisma.ts * Instância singleton do Prisma Client */ import { PrismaClient } from "@prisma/client";
+/** * src/lib/prisma.ts * Instância singleton do Prisma Client */ 
+
+import { PrismaClient } from "@prisma/client";
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 export const prisma =
   globalForPrisma.prisma ||
