@@ -1,6 +1,3 @@
 {
-  "/empresas/page": "app/empresas/page.js",
-  "/page": "app/page.js",
-  "/empresas/nova/page": "app/empresas/nova/page.js",
   "/api/companies/route": "app/api/companies/route.js"
 }

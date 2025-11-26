@@ -1,2 +1,3 @@
-# Dependencies\nnode_modules\n.pnp\n.pnp.js\n\n# Testing\n/coverage\n\n# Next.js\n/.next/\n/out/\n\n# Production\n/build\n\n# Misc\n.DS_Store\n*.pem\n\n# Debug\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n\n# Local env files\n.env\n.env.local\n.env.*.local\n\n# Prisma\nprisma/dev.db\nprisma/dev.db-journal\n\n# IDE\n.vscode\n.idea\n*.swp\n*.swo\n*~\n\n# OS\nThumbs.db\n
+# Dependencies
+node_modules.pnp.pnp.js# Testing/coverage# Next.js/.next//out/# Production/build# Misc.DS_Store*.pem# Debugnpm-debug.log*yarn-debug.log*yarn-error.log*# Local env files.env.env.local.env.*.local# Prismaprisma/dev.dbprisma/dev.db-journal# IDE.vscode.idea*.swp*.swo*~# OSThumbs.db
 node_modules

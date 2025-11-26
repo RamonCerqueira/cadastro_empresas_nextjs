@@ -4,12 +4,15 @@ import { companyContactSchema } from '@/lib/validations';
 import { errorResponse, successResponse } from '@/lib/api-response';
 import { ZodError } from 'zod';
 
+// Buscar contatos de uma empresa
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const id = parseInt(params.id);
+
+    // Validação simples do ID
     if (isNaN(id)) {
       return NextResponse.json(
         errorResponse('ID inválido', 'O ID deve ser um número'),
@@ -17,9 +20,8 @@ export async function GET(
       );
     }
 
-    const company = await prisma.company.findUnique({
-      where: { id },
-    });
+    // Verifica se a empresa existe
+    const company = await prisma.company.findUnique({ where: { id } });
     if (!company) {
       return NextResponse.json(
         errorResponse('Empresa não encontrada', 'A empresa solicitada não existe'),
@@ -27,6 +29,7 @@ export async function GET(
       );
     }
 
+    // Busca os contatos relacionados à empresa
     const contacts = await prisma.companyContact.findMany({
       where: { companyId: id },
       orderBy: { createdAt: 'desc' },
@@ -35,6 +38,7 @@ export async function GET(
     return NextResponse.json(
       successResponse(contacts, 'Contatos listados com sucesso')
     );
+
   } catch (error) {
     console.error('Erro ao listar contatos:', error);
     return NextResponse.json(
@@ -44,12 +48,14 @@ export async function GET(
   }
 }
 
+// Criar contato para uma empresa
 export async function POST(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
     const id = parseInt(params.id);
+
     if (isNaN(id)) {
       return NextResponse.json(
         errorResponse('ID inválido', 'O ID deve ser um número'),
@@ -57,12 +63,12 @@ export async function POST(
       );
     }
 
+    // Valida entrada com Zod
     const body = await request.json();
     const validatedData = companyContactSchema.parse(body);
 
-    const company = await prisma.company.findUnique({
-      where: { id },
-    });
+    // Confirma que a empresa existe
+    const company = await prisma.company.findUnique({ where: { id } });
     if (!company) {
       return NextResponse.json(
         errorResponse('Empresa não encontrada', 'A empresa solicitada não existe'),
@@ -70,9 +76,14 @@ export async function POST(
       );
     }
 
+    // Criação do contato com campos em português
     const contact = await prisma.companyContact.create({
       data: {
-        ...validatedData,
+        nome: validatedData.nome,
+        tipoContato: validatedData.tipoContato,
+        email: validatedData.email,
+        telefone: validatedData.telefone,
+        cargo: validatedData.cargo,
         companyId: id,
       },
     });
@@ -81,6 +92,7 @@ export async function POST(
       successResponse(contact, 'Contato criado com sucesso'),
       { status: 201 }
     );
+
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(

@@ -1,176 +1,256 @@
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
   provider = "sqlserver"
-  // url = env("DATABASE_URL") -> Remover
+  url      = env("DATABASE_URL")
 }
 
+model Empresa {
+  codEmp                      Int       @id @default(autoincrement()) @map("CodEmp")
 
-model Company {
-  id                  Int       @id @default(autoincrement())
-  userId              Int
+  empresa                     String?   @db.VarChar(50)  @map("Empresa")
+  razao                       String?   @db.VarChar(50)  @map("Razao")
+  endereco                    String?   @db.VarChar(60)  @map("Endereco")
+  bairro                      String?   @db.VarChar(20)  @map("Bairro")
+  cidade                      String?   @db.VarChar(20)  @map("Cidade")
+  estado                      String?   @db.VarChar(2)   @map("Estado")
+  cep                         String?   @db.VarChar(9)   @map("CEP")
+  tel                         String?   @db.VarChar(14)  @map("Tel")
+  tel2                        String?   @db.VarChar(14)  @map("Tel2")
+  tipo                        String?   @db.VarChar(1)   @map("Tipo")
+  cgc                         String?   @db.VarChar(18)  @map("CGC")
+  ie                          String?   @db.VarChar(15)  @map("IE")
+  im                          String?   @db.VarChar(15)  @map("IM")
+  cpf                         String?   @db.VarChar(12)  @map("CPF")
+  rg                          String?   @db.VarChar(10)  @map("RG")
+  observacao                  String?   @db.Text        @map("Observacao")
+  cabecalho                   String?   @db.VarChar(255) @map("Cabecalho")
+  logo                        Bytes?    @map("Logo")
+  nf                          Int?      @map("NF")
+  programaNF                  String?   @db.VarChar(20)  @map("ProgramaNF")
+  issDestacavel               Float?    @map("IssDestacavel")
+  juceb                       String?   @db.VarChar(15)  @map("Juceb")
+  jucebData                   DateTime?                 @map("Juceb_Data")
+  contato                     String?   @db.VarChar(60)  @map("Contato")
+  contador                    String?   @db.VarChar(60)  @map("Contador")
+  crc                         String?   @db.VarChar(20)  @map("CRC")
+  codBan                      Int?      @map("CodBan")
+  fiscal                      Int?      @map("Fiscal")
+  codigoBarras                String?   @db.VarChar(6)   @map("CodigoBarras")
+  serieECF                    String?   @db.VarChar(20)  @map("Serie_ECF")
+  programaNF2                 String?   @db.VarChar(20)  @map("ProgramaNF2")
+  nf2                         Int?      @map("NF2")
+  codBanEcf                   Int?      @map("CodBanEcf")
+  servico                     String?   @db.VarChar(20)  @map("Servico")
+  garantia                    String?   @db.VarChar(20)  @map("Garantia")
+  eMail                       String?   @db.VarChar(50)  @map("EMail")
+  site                        String?   @db.VarChar(40)  @map("Site")
+  codMun                      Int?      @map("CodMun")
+  codSerNFe                   String?   @db.VarChar(10)  @map("CodSerNFe")
+  certificado                 String?   @db.VarChar(50)  @map("Certificado")
+  iCMSAutomatico              Float?    @map("ICMSAutomatico")
+  loteServico                 Int?      @map("LoteServico")
+  rps                         Int?      @map("Rps")
+  nFe                         String?   @db.VarChar(60)  @map("NFe")
+  certificadoRazao            String?   @db.VarChar(100) @map("CertificadoRazao")
+  criticaEstoque              String?   @db.VarChar(1)   @map("Critica_Estoque")
+  numero                      String?   @db.VarChar(5)   @map("Numero")
+  complemento                 String?   @db.VarChar(30)  @map("Complemento")
+  regimeEspecial              Float?    @map("RegimeEspecial")
+  crt                         String?   @db.VarChar(70)  @map("CRT")
+  cnae                        String?   @db.VarChar(100) @map("CNAE")
+  industria                   String?   @db.VarChar(1)   @map("Industria")
+  servidorPop                 String?   @db.VarChar(30)  @map("ServidorPop")
+  eMailPop                    String?   @db.VarChar(40)  @map("EMailPop")
+  senhaPop                    String?   @db.VarChar(30)  @map("SenhaPop")
+  textoPop                    String?   @db.VarChar(255) @map("TextoPop")
+  codFor                      Int?      @map("CodFor")
+  pis                         Float?    @map("Pis")
+  cofins                      Float?    @map("Cofins")
+  grupo                       String?   @db.VarChar(2)   @map("Grupo")
+  pafcgc                      String?   @db.VarChar(18)  @map("PAFCGC")
+  atacadista                  String?   @db.VarChar(1)   @map("Atacadista")
+  contigencia                 Int?      @map("Contigencia")
+  vendaAVista                 Int?      @map("VendaAVista")
+  vendaAPrazo                 Int?      @map("VendaAPrazo")
+  cCe                         Int?      @map("CCe")
+  diaQuitacao                 Int?      @map("DiaQuitacao")
+  codHis                      Int?      @map("CodHis")
+  criticaEstoqueAprovacao     String?   @db.VarChar(1)   @map("CriticaEstoqueAprovacao")
+  nCriticaEstoqueReserva      String?   @db.VarChar(1)   @map("NCriticaEstoqueReserva")
+  diasAtraso                  Int?      @map("DiasAtraso")
+  codCon                      Int?      @map("CodCon")
+  faixaSN                     Float?    @map("FaixaSN")
+  codHisSimplesNacional       Int?      @map("CodHisSimplesNacional")
+  importador                  String?   @db.VarChar(1)   @map("Importador")
+  pisI                        Float?    @map("PisI")
+  cofinsI                     Float?    @map("CofinsI")
+  atividade                   String?   @db.VarChar(45)  @map("Atividade")
+  apuracao                    String?   @db.VarChar(1)   @map("Apuracao")
+  logo2                       Bytes?    @map("Logo2")
+  faixaSNServico              Float?    @map("FaixaSNServico")
+  servidorWeb                 String?   @db.VarChar(35)  @map("ServidorWeb")
+  dataBaseWeb                 String?   @db.VarChar(15)  @map("DataBaseWeb")
+  usuarioWEB                  String?   @db.VarChar(15)  @map("UsuarioWEB")
+  senhaWEB                    String?   @db.VarChar(105) @map("SenhaWEB")
+  freteGratis                 Float?    @map("FreteGratis")
+  caminho                     String?   @db.VarChar(60)  @map("Caminho")
+  metodoApropriacao           String?   @db.VarChar(100) @map("MetodoApropriacao")
+  tipoContribuicao            String?   @db.VarChar(100) @map("TipoContribuicao")
+  naturezaPJ                  String?   @db.VarChar(100) @map("NaturezaPJ")
+  incidenciaPisCofins         String?   @db.VarChar(100) @map("IncidenciaPisCofins")
+  estoquePercent              Float?    @map("EstoquePercent")
+  estoqueMinimo               Int?      @map("EstoqueMinimo")
+  faixaSNSt                   Float?    @map("FaixaSNSt")
+  bCPisCofinsDiferenciado     String?   @db.VarChar(1)   @map("BCPisCofinsDiferenciado")
+  senhaCertificado            String?   @db.VarChar(15)  @map("SenhaCertificado")
+  idToken                     String?   @db.VarChar(10)  @map("IdToken")
+  csc                         String?   @db.VarChar(40)  @map("CSC")
+  idTokenHomologacao          String?   @db.VarChar(10)  @map("IdTokenHomologacao")
+  cscHomologacao              String?   @db.VarChar(40)  @map("CSCHomologacao")
+  pICMSInterPart              Float?    @map("PICMSInterPart")
+  pFCPUFDest                  Float?    @map("PFCPUFDest")
+  pedidoNF                    String?   @db.VarChar(1)   @map("PedidoNF")
+  creditoSN                   Float?    @map("CreditoSN")
+  visualizarGerencial         String?   @db.VarChar(1)   @map("VisualizarGerencial")
+  metaJan                     Float?    @map("MetaJan")
+  metaFev                     Float?    @map("MetaFev")
+  metaMar                     Float?    @map("MetaMar")
+  metaAbr                     Float?    @map("MetaAbr")
+  metaMai                     Float?    @map("MetaMai")
+  metaJun                     Float?    @map("MetaJun")
+  metaJul                     Float?    @map("MetaJul")
+  metaAgo                     Float?    @map("MetaAgo")
+  metaSet                     Float?    @map("MetaSet")
+  metaOut                     Float?    @map("MetaOut")
+  metaNov                     Float?    @map("MetaNov")
+  metaDez                     Float?    @map("MetaDez")
+  codHisVendaFutura           Int?      @map("CodHisVendaFutura")
+  nLogoProposta               String?   @db.VarChar(1)   @map("NLogoProposta")
+  nTelVendedorProposta        String?   @db.VarChar(1)   @map("NTelVendedorProposta")
+  finalizacaoResumidaOS       String?   @db.VarChar(1)   @map("FinalizacaoResumidaOS")
+  contingenciaData            DateTime?                 @map("ContingenciaData")
+  contingenciaHora            String?   @db.VarChar(5)   @map("ContingenciaHora")
+  contingenciaMotivo          String?   @db.VarChar(100) @map("ContingenciaMotivo")
+  tipoEmissaoNFe              Int?      @map("TipoEmissaoNFe")
+  categoria                   String?   @db.VarChar(25)  @map("Categoria")
+  autXML                      String?   @db.VarChar(18)  @map("AutXML")
+  codFin                      Int?      @map("CodFin")
+  nAtribuirLote               String?   @db.VarChar(255) @map("NAtribuirLote")
+  consumidorLimite            Float?    @map("ConsumidorLimite")
+  terminoAprovacao            String?   @db.VarChar(5)   @map("TerminoAprovacao")
+  diasGarantia                Int?      @map("DiasGarantia")
+  eMailProposta               DateTime?                 @map("EMailProposta")
+  clienteDoColaborador        String?   @db.VarChar(1)   @map("ClientedoColaborador")
+  baixaAposTransmissao        String?   @db.VarChar(1)   @map("BaixaAposTransmissao")
+  apuracaoComissao            Int?      @map("ApuracaoComissao")
+  estornarPedido              Int?      @map("EstornarPedido")
+  correioEmpresa              String?   @db.VarChar(10)  @map("CorreioEmpresa")
+  correioSenha                String?   @db.VarChar(10)  @map("CorreioSenha")
+  correioServico              String?   @db.VarChar(10)  @map("CorreioServico")
+  validadeLote                Int?      @map("ValidadeLote")
+  criticaEstoqueLote          String?   @db.VarChar(1)   @map("Critica_EstoqueLote")
+  envelope                    String?   @db.Text        @map("Envelope")
+  historicoResumoDanfe        String?   @db.VarChar(1)   @map("HistoricoResumoDanfe")
+  deposito1                   String?   @db.VarChar(20)  @map("Deposito1")
+  deposito2                   String?   @db.VarChar(20)  @map("Deposito2")
+  deposito3                   String?   @db.VarChar(20)  @map("Deposito3")
+  deposito4                   String?   @db.VarChar(20)  @map("Deposito4")
+  deposito5                   String?   @db.VarChar(20)  @map("Deposito5")
+  codAtividade                String?   @db.VarChar(255) @map("CodAtividade")
+  caminhoFotoWeb              String?   @db.VarChar(100) @map("CaminhoFotoWeb")
+  iCMSVendaAutomatico         String?   @db.VarChar(1)   @map("ICMSVendaAutomatico")
+  proconField                 String?   @db.VarChar(60)  @map("Procon")
+  tabelaCartorio              Int?      @map("TabelaCartorio")
+  fechamentoCNFe              String?   @db.VarChar(1)   @map("FechamentoCNFe")
+  nFatura                     Int?      @map("NFatura")
+  marcaDaqua                  String?   @db.VarChar(100) @map("MarcaDaqua")
+  inativa                     String?   @db.VarChar(1)   @map("Inativa")
+  visualizarPromocao          String?   @db.VarChar(1)   @map("VisualizarPromocao")
+  codTrans                    Int?      @map("CodTrans")
+  solicitarProducao           String?   @db.VarChar(1)   @map("SolicitarProducao")
+  tel3Field                   String?   @db.VarChar(14)  @map("Tel3")
+  mensagemNFe                 String?   @db.Text        @map("MensagemNFe")
+  codEmpGrp                   Int?      @map("CodEmpGrp")
+  pastaDANFE                  String?   @db.VarChar(100) @map("PastaDANFE")
+  codigoBarrasDanfe           String?   @db.VarChar(1)   @map("CodigoBarrasDanfe")
+  inativarApos                Int?      @map("InativarApos")
+  codHisTransferencia         Int?      @map("CodHisTransferencia")
+  precoWEB                    Int?      @map("PrecoWEB")
+  valorMinimo                 Float?    @map("ValorMinimo")
+  limite                      Float?    @map("Limite")
+  autorizacao                 Int?      @map("Autorizacao")
+  fechamento_Pedido           String?   @db.Text        @map("Fechamento_Pedido")
+  fechamento_Venda            String?   @db.Text        @map("Fechamento_Venda")
+  obrigaAutorizacao           String?   @db.VarChar(1)   @map("ObrigaAutorizacao")
+  serieNF                     String?   @db.VarChar(3)   @map("SerieNF")
+  serieNFCE                   String?   @db.VarChar(3)   @map("SerieNFCE")
+  sDifal                      String?   @db.VarChar(1)   @map("SDifal")
+  estornarPedidoWeb           Int?      @map("EstornarPedidoWeb")
+  pastaFotosField             String?   @db.VarChar(255) @map("PastaFotos")
+  campanha                    String?   @db.VarChar(255) @map("Campanha")
+  incluiIPIBCIcms             String?   @db.VarChar(1)   @map("Inclui_IPIBCIcms")
+  classificacaoEstabelecimento String?  @db.VarChar(70)  @map("ClassificacaoEstabelecimento")
+  nClausula2                  String?   @db.VarChar(1)   @map("NClausula2")
+  codVen                      Int?      @map("CodVen")
+  colaboradorProposta         String?   @db.VarChar(1)   @map("ColaboradorProposta")
+  enderecoConsultaOSField     String?   @db.VarChar(100) @map("EnderecoConsultaOS")
+  codVenWeb                   Int?      @map("CodVenWeb")
+  somentePJ                   String?   @db.VarChar(1)   @map("SomentePJ")
+  freteGratisWebField         Float?    @map("FreteGratisWeb")
+  fechamento_Programacao      String?   @db.Text        @map("Fechamento_Programacao")
+  fidelidadeP                 Float?    @map("FidelidadeP")
+  fidelidadeV                 Float?    @map("FidelidadeV")
+  fechamento_ConsignacaoField String?   @db.Text        @map("Fechamento_Consignacao")
+  codHisDifalField            Int?      @map("CodHisDifal")
+  nQRCodeField                String?   @db.VarChar(1)   @map("NQRCode")
+  listaPreco                  String?   @db.VarChar(15)  @map("ListaPreco")
+  descontoClienteField        Float?    @map("DescontoCliente")
+  supValeCredito              String?   @db.VarChar(1)   @map("SupValeCredito")
+  idioma                      String?   @db.VarChar(3)   @map("Idioma")
+  nAlteraValidadePreco        String?   @db.VarChar(1)   @map("NAlteraValidadePreco")
+  listaProduto                String?   @db.VarChar(20)  @map("ListaProduto")
+  criticarCredito0Field       String?   @db.VarChar(1)   @map("CriticarCredito0")
+  atualizarCustoTransfField   String?   @db.VarChar(1)   @map("AtualizarCustoTransf")
+  valorRemessaField           String?   @db.VarChar(20)  @map("ValorRemessa")
+  client_Id                   String?   @db.VarChar(60)  @map("Client_Id")
+  client_Secret               String?   @db.VarChar(60)  @map("Client_Secret")
+  proposta                    String?   @db.VarChar(20)  @map("Proposta")
+  aprovarFinalizar            String?   @db.VarChar(1)   @map("AprovarFinalizar")
+  positivoNegativoIndicador   String?   @db.VarChar(1)   @map("PositivoNegativoIndicador")
+  sucataCodFor                Int?      @map("Sucata_CodFor")
+  pipinfe                     String?   @db.VarChar(1)   @map("PIPINFE")
+  travaConferenciaField       String?   @db.VarChar(1)   @map("TravaConferencia")
+  propostaCEstoqueField       String?   @db.VarChar(1)   @map("PropostaCEstoque")
+  codHisIRRetidoField         Int?      @map("CodHisIRRetido")
+  localHostField              String?   @db.VarChar(100) @map("LocalHost")
+  referenciaComoPedidoField   String?   @db.VarChar(1)   @map("ReferenciaComoPedido")
+  tokenRD                     String?   @db.VarChar(30)  @map("TokenRD")
+  deal_ids                    String?   @db.VarChar(30)  @map("deal_ids")
+  organization_id             String?   @db.VarChar(30)  @map("organization_id")
+  exibirP1                    String?   @db.VarChar(1)   @map("ExibirP1")
+  apelido                     String?   @db.VarChar(10)  @map("Apelido")
+  truncarPrecoProposta        String?   @db.VarChar(1)   @map("TruncarPrecoProposta")
+  obrigarMidia                String?   @db.VarChar(1)   @map("ObrigarMidia")
+  codPix                      Int?      @map("CodPix")
+  codBoleto                   Int?      @map("CodBoleto")
+  codCartao                   Int?      @map("CodCartao")
+  loteAutomatico              String?   @db.VarChar(1)   @map("LoteAutomatico")
+  dadosBancariosField         String?   @db.VarChar(255) @map("DadosBancarios")
+  osField                     Int?      @map("OS")
+  arquivoFotoField            String?   @db.VarChar(1)   @map("ArquivoFoto")
+  criterioApuracao            String?   @db.VarChar(100) @map("CriterioApuracao")
+  locacaoSerie                String?   @db.VarChar(1)   @map("LocacaoSerie")
+  consignacaoEstoqueField     String?   @db.VarChar(1)   @map("ConsignacaoEstoque")
+  blockCodProposta            String?   @db.VarChar(1)   @map("BlockCodProposta")
+  nCriticaModeloEquiField     String?   @db.VarChar(1)   @map("NCriticaModeloEqui")
 
-  // Identificação
-  cnpj                String    @unique @db.VarChar(18)
-  legalName           String    @db.VarChar(255)
-  tradeName           String?   @db.VarChar(255)
-  industry            String?   @db.VarChar(255)
-  stateRegistration   String?   @db.VarChar(15)
-  municipalRegistration String? @db.VarChar(15)
-  cpf                 String?   @db.VarChar(12)
-  rg                  String?   @db.VarChar(10)
-  observation         String?   @db.Text
-  logo                Bytes?
-  logo2               Bytes?
-  certificado         String?   @db.VarChar(50)
-  certificadoRazao    String?   @db.VarChar(100)
-  certificadoSenha    String?   @db.VarChar(15)
-  idToken             String?   @db.VarChar(10)
-  csc                 String?   @db.VarChar(40)
-  idTokenHomologacao  String?   @db.VarChar(10)
-  cscHomologacao      String?   @db.VarChar(40)
-  tokenRD             String?   @db.VarChar(30)
-  deal_ids            String?   @db.VarChar(30)
-  organization_id     String?   @db.VarChar(30)
+  createdAt                   DateTime  @default(now())
+  updatedAt                   DateTime  @updatedAt
 
-  // Endereço
-  address             String?   @db.VarChar(60)
-  addressNumber       String?   @db.VarChar(20)
-  addressComplement   String?   @db.VarChar(30)
-  neighborhood        String?   @db.VarChar(20)
-  city                String?   @db.VarChar(20)
-  state               String?   @db.VarChar(2)
-  zipCode             String?   @db.VarChar(9)
-  codMun              Int?
-
-  // Contato
-  phone               String?   @db.VarChar(14)
-  phone2              String?   @db.VarChar(14)
-  phone3              String?   @db.VarChar(14)
-  email               String?   @db.VarChar(50)
-  emailPop            String?   @db.VarChar(40)
-  emailProposta       DateTime?
-  website             String?   @db.VarChar(40)
-  contato             String?   @db.VarChar(60)
-  contador            String?   @db.VarChar(60)
-  position            String?   @db.VarChar(100)
-  procon              String?   @db.VarChar(60)
-
-  // Financeiro
-  codBan              Int?
-  codBanEcf           Int?
-  codFor              Int?
-  pis                 Float?
-  cofins              Float?
-  pisI                Float?
-  cofinsI             Float?
-  limite              Float?
-  valorMinimo         Float?
-  creditoSN           Float?
-  consumidorLimite    Float?
-  freteGratis         Float?
-  freteGratisWeb      Float?
-  descontoCliente     Float?
-  fidelidadeP         Float?
-  fidelidadeV         Float?
-
-  // NFe / NF / Série
-  nf                  Int?
-  nf2                 Int?
-  serieNF             String?   @db.VarChar(3)
-  serieNFCE           String?   @db.VarChar(3)
-  serie_ECF           String?   @db.VarChar(20)
-  programaNF          String?   @db.VarChar(20)
-  programaNF2         String?   @db.VarChar(20)
-  nfe                 String?   @db.VarChar(60)
-  pedidoNF            String?   @db.VarChar(1)
-  tipoEmissaoNFe      Int?
-  cstICMSInterPart    Float?
-  pfCPUFDest          Float?
-
-  // Estoque e Comercial
-  estoquePercent      Float?
-  estoqueMinimo       Int?
-  faixaSN             Float?
-  faixaSNServico      Float?
-  faixaSNSt           Float?
-  criticarCredito0    String?   @db.VarChar(1)
-  atualizarCustoTransf String?  @db.VarChar(1)
-  supValeCredito      String?   @db.VarChar(1) // pedidoNF            String?   @db.VarChar(1)
-    criticaEstoqueAprovacao String? @db.VarChar(1)
-  nCriticaEstoqueReserva String? @db.VarChar(1)
-
-  // Web / integração
-  servidorPop         String?   @db.VarChar(30)
-  servidorWeb         String?   @db.VarChar(35)
-  databaseWeb         String?   @db.VarChar(15)
-  usuarioWEB          String?   @db.VarChar(15)
-  senhaWEB            String?   @db.VarChar(105)
-  caminhoFotoWeb      String?   @db.VarChar(100)
-  pastaFotos          String?   @db.VarChar(255)
-  pastaDANFE          String?   @db.VarChar(100)
-
-  // Outras configurações
-  crt                 String?   @db.VarChar(70)
-  cnae                String?   @db.VarChar(100)
-  industria           String?   @db.VarChar(1)
-  metodoApropriacao   String?   @db.VarChar(100)
-  tipoContribuicao    String?   @db.VarChar(100)
-  naturezaPJ          String?   @db.VarChar(100)
-  incidenciaPisCofins String?   @db.VarChar(100)
-  icmsAutomatico      Float?
-  icmsVendaAutomatico String?   @db.VarChar(1)
-  bloqueiaProposta    String?   @db.VarChar(1)
-  obrigarAutorizacao  String?   @db.VarChar(1)
-  visualizarPromocao  String?   @db.VarChar(1)
-  somentePJ           String?   @db.VarChar(1)
-  incluirIPIBCIcms    String?   @db.VarChar(1)
-  nQRCode             String?   @db.VarChar(1)
-
-  // Datas e auditoria
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
-
-  // Relações
-  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  contacts            CompanyContact[]
-
-  @@index([userId])
-  @@index([cnpj])
-  @@index([legalName])
-  @@map("companies")
+  @@map("Empresa")
 }
 
-// Usuário para autenticação
-model User {
-  id        Int       @id @default(autoincrement())
-  email     String    @unique @db.VarChar(320)
-  name      String?   @db.VarChar(255)
-  password  String    @db.VarChar(255)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-
-  companies Company[]
-  @@map("users")
-}
-
-
-// Contatos da empresa
-model CompanyContact {
-  id            Int      @id @default(autoincrement())
-  companyId     Int
-  name          String   @db.VarChar(255)
-  contactType   String   @db.VarChar(20) // gerente, vendedor, suporte, financeiro, outro
-  email         String?  @db.VarChar(320)
-  phone         String?  @db.VarChar(20)
-  position      String?  @db.VarChar(100)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-
-  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-
-  @@index([companyId])
-  @@map("company_contacts")
-}

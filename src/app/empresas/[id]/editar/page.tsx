@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import axios from 'axios';
-import { companySchema, Company } from '@/lib/validations';
+import { empresaSchema, Empresa } from '@/lib/validations';
 import { ZodError } from 'zod';
 
 export default function EditarEmpresaPage() {
@@ -15,41 +15,36 @@ export default function EditarEmpresaPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const [formData, setFormData] = useState<Partial<Company>>({
-    cnpj: '',
-    legalName: '',
-    tradeName: '',
-    industry: '',
-    address: '',
-    addressNumber: '',
-    addressComplement: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    phone: '',
-    phoneSecondary: '',
-    email: '',
-    emailSecondary: '',
-    website: '',
-    isActive: true,
+  const [formData, setFormData] = useState<Partial<Empresa>>({
+    CGC: '',
+    Empresa: '',
+    Razao: '',
+    Atividade: '',
+    Endereco: '',
+    Bairro: '',
+    Cidade: '',
+    Estado: '',
+    CEP: '',
+    Tel: '',
+    Tel2: '',
+    EMail: '',
+    Site: '',
   });
 
   // Carregar dados da empresa
   useEffect(() => {
     if (!id) return;
     loadCompany();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const loadCompany = async () => {
     setLoading(true);
-
     try {
-      const response = await axios.get(`/api/companies/${id}`);
+      const response = await axios.get(`/api/empresas/${id}`);
       if (response.data?.success) {
-        setFormData(response.data.data || {});
+        setFormData(response.data.data);
       } else {
-        console.error('Resposta inválida ao carregar empresa', response.data);
+        console.error('Erro ao carregar empresa', response.data);
       }
     } catch (error) {
       console.error('Erro ao carregar empresa:', error);
@@ -59,14 +54,13 @@ export default function EditarEmpresaPage() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value, type } = e.target;
-    const checked = (e.target as HTMLInputElement).checked;
+    const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: value,
     }));
 
     if (errors[name]) {
@@ -80,24 +74,21 @@ export default function EditarEmpresaPage() {
     setErrors({});
 
     try {
-      const validatedData = companySchema.parse(formData);
-      const response = await axios.put(`/api/companies/${id}`, validatedData);
+      const validated = empresaSchema.parse(formData);
 
-      if (response.data?.success) {
+      const response = await axios.put(`/api/empresas/${id}`, validated);
+      if (response.data.success) {
         router.push(`/empresas/${id}`);
       } else {
-        setErrors({ submit: response.data?.error || 'Erro desconhecido' });
+        setErrors({ submit: response.data.error || 'Erro ao salvar' });
       }
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof ZodError) {
         const newErrors: Record<string, string> = {};
         error.errors.forEach((err) => {
-          const path = (err.path?.[0] as string) || 'unknown';
-          newErrors[path] = err.message;
+          newErrors[String(err.path[0])] = err.message;
         });
         setErrors(newErrors);
-      } else if (axios.isAxiosError(error)) {
-        setErrors({ submit: error.response?.data?.error || 'Erro ao atualizar empresa' });
       } else {
         setErrors({ submit: 'Erro ao atualizar empresa' });
       }
@@ -112,220 +103,193 @@ export default function EditarEmpresaPage() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">Editar Empresa</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-6">
+        Editar Empresa
+      </h1>
 
       {errors.submit && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+        <div className="bg-red-100 border border-red-400 text-red-700 p-3 rounded mb-6">
           {errors.submit}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="card space-y-6">
-        {/* Informações Básicas */}
+
+        {/* Dados Básicos */}
         <fieldset>
-          <legend className="text-lg font-semibold mb-4 pb-2 border-b">Informações Básicas</legend>
+          <legend className="text-lg font-semibold mb-4 pb-2 border-b">
+            Dados Básicos
+          </legend>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
             <div>
               <label className="form-label">CNPJ *</label>
               <input
                 type="text"
-                name="cnpj"
-                value={formData.cnpj || ''}
+                name="cgc"
+                value={formData.CGC || ''}
                 onChange={handleChange}
-                placeholder="XX.XXX.XXX/XXXX-XX"
-                className={`form-input ${errors.cnpj ? 'border-red-500' : ''}`}
-                required
+                className="form-input"
               />
-              {errors.cnpj && <p className="text-red-500 text-sm mt-1">{errors.cnpj}</p>}
+              {errors.cgc && <p className="text-red-500 text-sm">{errors.cgc}</p>}
             </div>
 
             <div>
               <label className="form-label">Razão Social *</label>
               <input
                 type="text"
-                name="legalName"
-                value={formData.legalName || ''}
+                name="razao"
+                value={formData.Razao || ''}
                 onChange={handleChange}
-                placeholder="Nome oficial"
-                className={`form-input ${errors.legalName ? 'border-red-500' : ''}`}
-                required
+                className="form-input"
               />
-              {errors.legalName && <p className="text-red-500 text-sm mt-1">{errors.legalName}</p>}
+              {errors.Razao && (
+                <p className="text-red-500 text-sm">{errors.Razao}</p>
+              )}
             </div>
 
             <div>
               <label className="form-label">Nome Fantasia</label>
               <input
                 type="text"
-                name="tradeName"
-                value={formData.tradeName || ''}
+                name="Empresa"
+                value={formData.Empresa || ''}
                 onChange={handleChange}
-                placeholder="Nome comercial"
                 className="form-input"
               />
             </div>
 
             <div>
-              <label className="form-label">Ramo de Atividade</label>
+              <label className="form-label">Atividade</label>
               <input
                 type="text"
-                name="industry"
-                value={formData.industry || ''}
+                name="Atividade"
+                value={formData.Atividade || ''}
                 onChange={handleChange}
-                placeholder="Ex: Comércio"
                 className="form-input"
               />
             </div>
+
           </div>
         </fieldset>
 
         {/* Endereço */}
         <fieldset>
-          <legend className="text-lg font-semibold mb-4 pb-2 border-b">Endereço</legend>
+          <legend className="text-lg font-semibold mb-4 pb-2 border-b">
+            Endereço
+          </legend>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
             <div>
-              <label className="form-label">Rua/Avenida</label>
+              <label className="form-label">Endereço</label>
               <input
                 type="text"
-                name="address"
-                value={formData.address || ''}
+                name="Endereco"
+                value={formData.Endereco || ''}
                 onChange={handleChange}
-                placeholder="Nome da rua"
                 className="form-input"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="form-label">Número</label>
-                <input
-                  type="text"
-                  name="addressNumber"
-                  value={formData.addressNumber || ''}
-                  onChange={handleChange}
-                  placeholder="Nº"
-                  className="form-input"
-                />
-              </div>
-
-              <div>
-                <label className="form-label">Complemento</label>
-                <input
-                  type="text"
-                  name="addressComplement"
-                  value={formData.addressComplement || ''}
-                  onChange={handleChange}
-                  placeholder="Apto, sala"
-                  className="form-input"
-                />
-              </div>
-
-              <div>
-                <label className="form-label">CEP</label>
-                <input
-                  type="text"
-                  name="zipCode"
-                  value={formData.zipCode || ''}
-                  onChange={handleChange}
-                  placeholder="XXXXX-XXX"
-                  className="form-input"
-                />
-              </div>
+            <div>
+              <label className="form-label">Bairro</label>
+              <input
+                type="text"
+                name="Bairro"
+                value={formData.Bairro || ''}
+                onChange={handleChange}
+                className="form-input"
+              />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="form-label">Cidade</label>
-                <input
-                  type="text"
-                  name="city"
-                  value={formData.city || ''}
-                  onChange={handleChange}
-                  placeholder="Cidade"
-                  className="form-input"
-                />
-              </div>
-
-              <div>
-                <label className="form-label">Estado</label>
-                <input
-                  type="text"
-                  name="state"
-                  value={formData.state || ''}
-                  onChange={(e) =>
-                    handleChange({
-                      ...e,
-                      target: {
-                        ...e.target,
-                        value: e.target.value.toUpperCase(),
-                      },
-                    })
-                  }
-                  placeholder="UF"
-                  maxLength={2}
-                  className="form-input"
-                />
-              </div>
+            <div>
+              <label className="form-label">Cidade</label>
+              <input
+                type="text"
+                name="Cidade"
+                value={formData.Cidade || ''}
+                onChange={handleChange}
+                className="form-input"
+              />
             </div>
+
+            <div>
+              <label className="form-label">Estado</label>
+              <input
+                type="text"
+                name="Estado"
+                maxLength={2}
+                value={formData.Estado || ''}
+                onChange={(e) =>
+                  handleChange({
+                    ...e,
+                    target: {
+                      ...e.target,
+                      value: e.target.value.toUpperCase(),
+                    },
+                  })
+                }
+                className="form-input"
+              />
+            </div>
+
+            <div>
+              <label className="form-label">CEP</label>
+              <input
+                type="text"
+                name="CEP"
+                value={formData.CEP || ''}
+                onChange={handleChange}
+                className="form-input"
+              />
+            </div>
+
           </div>
         </fieldset>
 
         {/* Contato */}
         <fieldset>
-          <legend className="text-lg font-semibold mb-4 pb-2 border-b">Contato</legend>
+          <legend className="text-lg font-semibold mb-4 pb-2 border-b">
+            Contato
+          </legend>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
             <div>
-              <label className="form-label">Telefone Principal</label>
+              <label className="form-label">Telefone</label>
               <input
-                type="tel"
-                name="phone"
-                value={formData.phone || ''}
+                type="text"
+                name="Tel"
+                value={formData.Tel || ''}
                 onChange={handleChange}
-                placeholder="(XX) XXXXX-XXXX"
                 className="form-input"
               />
             </div>
 
             <div>
-              <label className="form-label">Telefone Secundário</label>
+              <label className="form-label">Telefone 2</label>
               <input
-                type="tel"
-                name="phoneSecondary"
-                value={formData.phoneSecondary || ''}
+                type="text"
+                name="Tel2"
+                value={formData.Tel2 || ''}
                 onChange={handleChange}
-                placeholder="(XX) XXXXX-XXXX"
                 className="form-input"
               />
             </div>
 
             <div>
-              <label className="form-label">Email Principal</label>
+              <label className="form-label">Email</label>
               <input
                 type="email"
-                name="email"
-                value={formData.email || ''}
+                name="EMail"
+                value={formData.EMail || ''}
                 onChange={handleChange}
-                placeholder="email@example.com"
-                className={`form-input ${errors.email ? 'border-red-500' : ''}`}
+                className="form-input"
               />
-              {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-            </div>
-
-            <div>
-              <label className="form-label">Email Secundário</label>
-              <input
-                type="email"
-                name="emailSecondary"
-                value={formData.emailSecondary || ''}
-                onChange={handleChange}
-                placeholder="email2@example.com"
-                className={`form-input ${errors.emailSecondary ? 'border-red-500' : ''}`}
-              />
-              {errors.emailSecondary && (
-                <p className="text-red-500 text-sm mt-1">{errors.emailSecondary}</p>
+              {errors.EMail && (
+                <p className="text-red-500 text-sm">{errors.eMail}</p>
               )}
             </div>
 
@@ -333,33 +297,16 @@ export default function EditarEmpresaPage() {
               <label className="form-label">Website</label>
               <input
                 type="url"
-                name="website"
-                value={formData.website || ''}
+                name="Site"
+                value={formData.Site || ''}
                 onChange={handleChange}
-                placeholder="https://www.example.com"
                 className="form-input"
               />
             </div>
+
           </div>
         </fieldset>
 
-        {/* Status */}
-        <fieldset>
-          <legend className="text-lg font-semibold mb-4 pb-2 border-b">Status</legend>
-
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              name="isActive"
-              checked={formData.isActive || false}
-              onChange={handleChange}
-              className="w-4 h-4"
-            />
-            <span className="text-gray-700">Empresa Ativa</span>
-          </label>
-        </fieldset>
-
-        {/* Botões */}
         <div className="flex gap-4 pt-6 border-t">
           <button
             type="submit"
@@ -377,6 +324,7 @@ export default function EditarEmpresaPage() {
             Cancelar
           </button>
         </div>
+
       </form>
     </div>
   );

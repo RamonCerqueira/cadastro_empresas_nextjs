@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** CNPJ Schema */
+/** CNPJ (CGC) */
 const cnpjSchema = z
   .string()
   .regex(
@@ -8,7 +8,7 @@ const cnpjSchema = z
     'CNPJ deve estar no formato XX.XXX.XXX/XXXX-XX ou XXXXXXXXXXXXXX'
   );
 
-/** Telefone */
+/** Telefone (Tel, Tel2, Tel3) */
 const phoneSchema = z
   .string()
   .regex(
@@ -18,76 +18,82 @@ const phoneSchema = z
   .optional()
   .or(z.literal(''));
 
-/** Empresa */
-export const companySchema = z.object({
-  cnpj: cnpjSchema,
-  legalName: z
-    .string()
-    .min(3, 'Razão social deve ter pelo menos 3 caracteres')
-    .max(255, 'Razão social não pode exceder 255 caracteres'),
-  tradeName: z.string().max(255).optional().or(z.literal('')),
-  industry: z.string().max(255).optional().or(z.literal('')),
-  address: z.string().max(500).optional().or(z.literal('')),
-  addressNumber: z.string().max(20).optional().or(z.literal('')),
-  addressComplement: z.string().max(255).optional().or(z.literal('')),
-  city: z.string().max(100).optional().or(z.literal('')),
-  state: z
-    .string()
-    .length(2, 'Estado deve ter 2 caracteres')
-    .optional()
-    .or(z.literal('')),
-  zipCode: z.string().max(10).optional().or(z.literal('')),
-  phone: phoneSchema,
-  phoneSecondary: phoneSchema,
-  email: z.string().email().optional().or(z.literal('')),
-  emailSecondary: z.string().email().optional().or(z.literal('')),
-  website: z.string().url().optional().or(z.literal('')),
-  isActive: z.boolean().default(true),
+/**
+ * 📌 SCHEMA PRINCIPAL DA EMPRESA
+ * Campos em português, iguais ao Prisma.
+ */
+export const empresaSchema = z.object({
+  CGC: cnpjSchema,                     // CNPJ
+  Razao: z.string().min(3).max(255),   // Razão social
+  Empresa: z.string().min(3).max(255), // Nome fantasia
+
+  Endereco: z.string().max(255).optional().or(z.literal('')),
+  Bairro: z.string().max(255).optional().or(z.literal('')),
+  Cidade: z.string().max(100).optional().or(z.literal('')),
+  Estado: z.string().length(2).optional().or(z.literal('')),
+  CEP: z.string().max(10).optional().or(z.literal('')),
+
+  Tel: phoneSchema,
+  Tel2: phoneSchema,
+  Tel3: phoneSchema,
+
+  EMail: z.string().email().optional().or(z.literal('')),
+
+  Atividade: z.string().max(255).optional().or(z.literal('')),
+
+  /** Inativa = varchar(1) — "0" ativo, "1" inativo */
+  Inativa: z.enum(['0', '1']).default('0'),
+  Site: z.string().url().optional().or(z.literal('')),
 });
 
-/** Busca */
-export const companySearchSchema = z.object({
-  query: z.string().optional(),
+/**
+ * 📌 SCHEMA DE BUSCA
+ * Parâmetros em português, iguais aos da API.
+ */
+export const empresaSearchSchema = z.object({
+  filtro: z.string().optional(),   // Razao, Empresa, CGC, Cidade
   cnpj: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  industry: z.string().optional(),
-  isActive: z.boolean().optional(),
-  page: z.number().int().positive().default(1),
-  pageSize: z.number().int().positive().max(100).default(10),
+  cidade: z.string().optional(),
+  estado: z.string().optional(),
+  atividade: z.string().optional(),
+
+  ativo: z.boolean().optional(),   // convertida na API para Inativa = '0'/'1'
+
+  pagina: z.number().int().positive().default(1),
+  limite: z.number().int().positive().max(100).default(10),
 });
 
 /** Contato */
-export const companyContactSchema = z.object({
-  name: z.string().min(3).max(255),
-  contactType: z.enum(['gerente', 'vendedor', 'suporte', 'financeiro', 'outro']),
+export const empresaContactSchema = z.object({
+  nome: z.string().min(3).max(255),
+  tipoContato: z.enum(['gerente', 'vendedor', 'suporte', 'financeiro', 'outro']),
   email: z.string().email().optional().or(z.literal('')),
-  phone: phoneSchema,
-  position: z.string().max(100).optional().or(z.literal('')),
+  telefone: phoneSchema,
+  cargo: z.string().max(100).optional().or(z.literal('')),
 });
 
 /** Login */
 export const loginSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(6),
+  senha: z.string().min(6),
 });
 
 /** Registro */
 export const registerSchema = z
   .object({
-    name: z.string().min(3),
+    nome: z.string().min(3),
     email: z.string().email(),
-    password: z.string().min(6),
-    confirmPassword: z.string(),
+    senha: z.string().min(6),
+    confirmarSenha: z.string(),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine((data) => data.senha === data.confirmarSenha, {
     message: 'Senhas não conferem',
-    path: ['confirmPassword'],
+    path: ['confirmarSenha'],
   });
 
 /** Types */
-export type Company = z.infer<typeof companySchema>;
-export type CompanySearch = z.infer<typeof companySearchSchema>;
-export type CompanyContact = z.infer<typeof companyContactSchema>;
+export type Empresa = z.infer<typeof empresaSchema>;
+export type EmpresaSearch = z.infer<typeof empresaSearchSchema>;
+export type EmpresaContact = z.infer<typeof empresaContactSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
